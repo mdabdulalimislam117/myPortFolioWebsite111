@@ -4,7 +4,6 @@ import InputBox from "../../components/ui/InputBox";
 
 const Signin = () => {
   const {currentUser} = useAuth();
-  console.log(currentUser);
   
   const [user, setUser] = useState({
     email: "",
@@ -19,11 +18,7 @@ const Signin = () => {
 
   const handleLogin = (e)=> {
     e.preventDefault();
-    console.log(currentUser);
     
-    if (!currentUser?.emailVerified) {
-      console.log("Please verify your email, the try again");
-    }
     login(user.email, user.password)
   }
 

@@ -4,7 +4,7 @@ import { FaFacebookF, FaGithub, FaGoogle } from 'react-icons/fa';
 import InputBox from '../../components/ui/InputBox';
 
 const Signup = () => {
-    const {signup, gmailLogin, githubLogin} = useAuth();
+    const {signup, gmailLogin, githubLogin, anonymousLogin} = useAuth();
 
     const [userData, setUserData] = useState({
         email: "",
@@ -78,6 +78,14 @@ const Signup = () => {
                     onClick={gmailLogin}
                   >
                     <FaGoogle />
+                  </button>
+                </li>
+                <li className="w-full px-2">
+                  <button
+                    className="w-full cursor-pointer flex h-11 items-center justify-center rounded-md bg-[#D64937] hover:bg-opacity-90"
+                    onClick={anonymousLogin}
+                  >
+                    AnonymousLogin
                   </button>
                 </li>
               </ul>

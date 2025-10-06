@@ -7,6 +7,15 @@ const ProtectedRoute = ({children}) => {
     const location = useLocation()
 
     if(loading) return <Loading />
+
+    if (
+        currentUser?.providerData[0]?.providerId === "github.com" || 
+        currentUser?.providerData[0]?.providerId === "facebook.com" ||
+        currentUser?.isAnonymous
+
+    ) {
+        return children
+    }
   
     if (!currentUser) {
         return <Navigate to={"/auth/login"} state={{from: location}} replace />

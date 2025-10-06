@@ -1,7 +1,6 @@
-import { createUserWithEmailAndPassword, getRedirectResult, GoogleAuthProvider, onAuthStateChanged, sendEmailVerification, signInWithEmailAndPassword, signInWithPopup, signOut } from "firebase/auth";
+import { createUserWithEmailAndPassword, GoogleAuthProvider, onAuthStateChanged, sendEmailVerification, signInWithEmailAndPassword, signInWithPopup, signOut, GithubAuthProvider, signInAnonymously } from "firebase/auth";
 import { createContext, useEffect, useState } from "react";
 import { auth } from "../service/firebase/firebase.config";
-import { GithubAuthProvider } from "firebase/auth/web-extension";
 
 export const AuthContext = createContext({
     currentUser: null,
@@ -10,7 +9,10 @@ export const AuthContext = createContext({
     logout: () => { },
     login: () => { },
     gmailLogin: () => { },
-    githubLogin: () => { }
+    githubLogin: () => { },
+    anonymousLogin: () => { },
+    getUserInfo: () => { },
+    updateUserInfo: () => { },
 })
 
 const AuthProvider = ({ children }) => {
@@ -18,14 +20,13 @@ const AuthProvider = ({ children }) => {
     const [loading, setLoading] = useState(true);
 
     useEffect(() => {
-        setLoading(true)
         const unsubscribe = onAuthStateChanged(auth, (user) => {
             setCurrentUser(user)
             setLoading(false)
         });
 
         return () => unsubscribe()
-    }, [])
+    }, [currentUser])
 
     const signup = (email, password) => {
         createUserWithEmailAndPassword(auth, email, password)
@@ -72,33 +73,77 @@ const AuthProvider = ({ children }) => {
             });
     }
 
-const githubLogin = () => {
-    const provider = new GithubAuthProvider();
-    signInWithPopup(auth, provider)
-  .then((result) => {
-    // This gives you a GitHub Access Token. You can use it to access the GitHub API.
-    const credential = GithubAuthProvider.credentialFromResult(result);
-    const token = credential.accessToken;
-    console.log(token);
-    
+    const githubLogin = () => {
+        const provider = new GithubAuthProvider();
+        signInWithPopup(auth, provider)
+            .then((result) => {
+                // This gives you a GitHub Access Token. You can use it to access the GitHub API.
+                const credential = GithubAuthProvider.credentialFromResult(result);
+                const token = credential.accessToken;
 
-    // The signed-in user info.
-    const user = result.user;
-    // IdP data available using getAdditionalUserInfo(result)
-    // ...
-  }).catch((error) => {
-    // Handle Errors here.
-    const errorCode = error.code;
-    const errorMessage = error.message;
-    // The email of the user's account used.
-    const email = error.customData.email;
-    // The AuthCredential type that was used.
-    const credential = GithubAuthProvider.credentialFromError(error);
-    console.log(credential);
-    
-    // ...
-  });
-};
+
+                // The signed-in user info.
+                const user = result.user;
+                console.log(user.providerData[0].providerId);
+
+                // IdP data available using getAdditionalUserInfo(result)
+                // ...
+            }).catch((error) => {
+                // Handle Errors here.
+                const errorCode = error.code;
+                const errorMessage = error.message;
+                console.log(errorMessage);
+
+                // The email of the user's account used.
+                const email = error.customData.email;
+                // The AuthCredential type that was used.
+                const credential = GithubAuthProvider.credentialFromError(error);
+                console.log(credential);
+
+                // ...
+            });
+    };
+
+    const anonymousLogin = () => {
+        signInAnonymously(auth)
+            .then(() => {
+                console.log(auth);
+            })
+            .catch((error) => {
+                const errorMessage = error.message;
+                console.log(errorMessage);
+            });
+    }
+
+    const getUserInfo = () => {
+        const user = auth.currentUser;
+        if (user !== null) {
+            // The user object has basic properties such as display name, email, etc.
+            const email = user.email;
+            const displayName = user.displayName = email.slice(0, 1);
+            const photoURL = user.photoURL;
+            const emailVerified = user.emailVerified;
+            const uid = user.uid;
+
+            console.log(displayName);
+            console.log(email);
+
+        }
+    }
+
+    const updateUserInfo = (name, photo) => {
+        updateProfile(auth.currentUser, {
+            displayName: name, photoURL: photo
+        }).then(() => {
+            console.log("user update done");
+            
+        }).catch((error) => {
+            console.log(error.message);
+            
+        });
+    }
+
+
 
     const value = {
         currentUser,
@@ -107,7 +152,10 @@ const githubLogin = () => {
         logout,
         login,
         gmailLogin,
-        githubLogin
+        githubLogin,
+        anonymousLogin,
+        getUserInfo,
+        updateUserInfo
     }
 
     return (

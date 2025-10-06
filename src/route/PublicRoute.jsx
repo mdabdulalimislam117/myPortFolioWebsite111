@@ -8,7 +8,6 @@ const PublicRoute = ({children}) => {
 
     if(loading) return <Loading />
 
-    console.log(currentUser?.emailVerified);
     
     // If user exists and email is verified, redirect to home
     if (currentUser && currentUser.emailVerified) {
