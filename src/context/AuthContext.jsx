@@ -1,4 +1,4 @@
-import { createUserWithEmailAndPassword, GoogleAuthProvider, onAuthStateChanged, sendEmailVerification, signInWithEmailAndPassword, signInWithPopup, signOut, GithubAuthProvider, signInAnonymously } from "firebase/auth";
+import { createUserWithEmailAndPassword, GoogleAuthProvider, onAuthStateChanged, sendEmailVerification, signInWithEmailAndPassword, signInWithPopup, signOut, GithubAuthProvider, signInAnonymously, sendPasswordResetEmail, updateProfile } from "firebase/auth";
 import { createContext, useEffect, useState } from "react";
 import { auth } from "../service/firebase/firebase.config";
 
@@ -13,6 +13,7 @@ export const AuthContext = createContext({
     anonymousLogin: () => { },
     getUserInfo: () => { },
     updateUserInfo: () => { },
+    resetPassword: () => { },
 })
 
 const AuthProvider = ({ children }) => {
@@ -120,7 +121,7 @@ const AuthProvider = ({ children }) => {
         if (user !== null) {
             // The user object has basic properties such as display name, email, etc.
             const email = user.email;
-            const displayName = user.displayName = email.slice(0, 1);
+            const displayName = user.displayName;
             const photoURL = user.photoURL;
             const emailVerified = user.emailVerified;
             const uid = user.uid;
@@ -133,15 +134,30 @@ const AuthProvider = ({ children }) => {
 
     const updateUserInfo = (name, photo) => {
         updateProfile(auth.currentUser, {
-            displayName: name, photoURL: photo
+            displayName: name,
+            photoURL: photo
         }).then(() => {
             console.log("user update done");
-            
+
         }).catch((error) => {
             console.log(error.message);
-            
+
         });
     }
+    const resetPassword = (email) => {
+        sendPasswordResetEmail(auth, email)
+            .then(() => {
+                console.log("Password reset email sent!");
+                
+            })
+            .catch((error) => {
+                const errorMessage = error.message;
+                console.log(errorMessage);
+                
+            });
+    }
+
+
 
 
 
@@ -155,7 +171,8 @@ const AuthProvider = ({ children }) => {
         githubLogin,
         anonymousLogin,
         getUserInfo,
-        updateUserInfo
+        updateUserInfo,
+        resetPassword
     }
 
     return (
