@@ -42,7 +42,7 @@ const Signup = () => {
                   name="password"
                   placeholder="Password"
                 />
-                <div className="mb-10">
+                <div className="mb-3">
                   <input
                     type="submit"
                     value="Sign Up"
@@ -50,28 +50,12 @@ const Signup = () => {
                   />
                 </div>
               </form>
-              <p className="mb-6 text-base text-secondary-color dark:text-dark-7">
-                Connect With
+              <p className="mb-2  text-emerald-800 dark:text-dark-7  text-2xl font-bold">
+                Connect With Google
               </p>
               <ul className="-mx-2 mb-12 flex justify-between">
-                <li className="w-full px-2">
-                     <a
-                    href="/#"
-                    className="flex h-11 items-center justify-center rounded-md bg-[#D64937] hover:bg-opacity-90"
-                  >
-                  <FaFacebookF />
-
-                  </a>
-                </li>
-                <li className="w-full px-2">
-                     <button
-                    className="w-full flex h-11 items-center justify-center rounded-md bg-[#D64937] hover:bg-opacity-90"
-                    onClick={githubLogin}
-                  >
-                  <FaGithub />
-
-                  </button>
-                </li>
+                
+                
                 <li className="w-full px-2">
                   <button
                     className="w-full cursor-pointer flex h-11 items-center justify-center rounded-md bg-[#D64937] hover:bg-opacity-90"
@@ -80,14 +64,7 @@ const Signup = () => {
                     <FaGoogle />
                   </button>
                 </li>
-                <li className="w-full px-2">
-                  <button
-                    className="w-full cursor-pointer flex h-11 items-center justify-center rounded-md bg-[#D64937] hover:bg-opacity-90"
-                    onClick={anonymousLogin}
-                  >
-                    AnonymousLogin
-                  </button>
-                </li>
+                
               </ul>
             </div>
           </div>

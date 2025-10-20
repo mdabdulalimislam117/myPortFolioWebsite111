@@ -66,9 +66,9 @@
 }
 
 .stickyNavbar {
-  background: white;
+  background: black;
   z-index: 100;
-  padding: 10px 0;
+  padding: 17px 0;
   transition: all linear 0.3s;
 }
 

@@ -1,236 +1,147 @@
-
+ import { useEffect, useRef } from "react";
+import { Link, NavLink } from "react-router-dom";
 import { AiOutlineLogout } from "react-icons/ai";
-import { useRef } from "react";
-import { Link, NavLink } from "react-router";
-import { useAuth } from "../hooks/useAuth";
 import { FaUser } from "react-icons/fa";
-
-
+import { useAuth } from "../hooks/useAuth";
 
 const Navbar = () => {
-  const { currentUser, logout, getUserInfo } = useAuth()
-  const navbar = useRef(null);
-  console.log(getUserInfo());
+  const { currentUser, logout, getUserInfo } = useAuth();
+  const navbarRef = useRef(null);
 
-  const activeStyle = ({ isActive, isPending, isTransitioning }) =>
-    [
-      isPending ? "pending" : "",
-      isActive ? "font-medium text-[17px] text-red-500" : "font-medium text-[17px] text-heading",
-      isTransitioning ? "transitioning" : "",
-    ].join(" ")
+  const activeStyle = ({ isActive }) =>
+    isActive
+      ? "font-semibold text-red-500"
+      : "font-medium text-white hover:text-red-500";
 
-  window.addEventListener("scroll", () => {
-    const value = window.scrollY;
-    if (value > 116) {
-      navbar.current.classList.add("stickyNavbar");
-    } else {
-      navbar.current.classList.remove("stickyNavbar");
-    }
-  });
+  const isLogin = !currentUser?.emailVerified;
+  const isThirdPartyLogin =
+    currentUser?.providerData[0]?.providerId === "github.com" ||
+    currentUser?.providerData[0]?.providerId === "facebook.com" ||
+    currentUser?.isAnonymous;
 
-  const isLogin = !currentUser?.emailVerified
-  const isGithubLogin = currentUser?.providerData[0]?.providerId === "github.com" || currentUser?.providerData[0]?.providerId === "facebook.com" ||
-    currentUser?.isAnonymous
+  useEffect(() => {
+    const handleScroll = () => {
+      if (window.scrollY > 67) {
+        navbarRef.current?.classList.add("stickyNavbar");
+      } else {
+        navbarRef.current?.classList.remove("stickyNavbar");
+      }
+    };
 
+    window.addEventListener("scroll", handleScroll);
+    return () => window.removeEventListener("scroll", handleScroll);
+  }, []);
 
+  const navLinks = [
+    { name: "Home", to: "/" },
+    { name: "About", to: "/about" },
+    { name: "Skills", to: "/skills" },
+    { name: "Projects", to: "/project" },
+    { name: "Journey", to: "/journey" },
+    { name: "Contact", to: "/contact" },
+  ];
 
   return (
-    <nav className="fixed w-full " ref={navbar}>
-      <div className="navbar py-12 container">
+    <nav ref={navbarRef} className="fixed top-0 z-50 w-full bg-black shadow-sm">
+      <div className="navbar container mx-auto px-4 py-[27px]">
+        {/* Logo */}
         <div className="navbar-start">
-          <div className="dropdown">
-            <div tabIndex={0} role="button" className="btn btn-ghost lg:hidden">
+          <Link to="/" className="text-2xl font-bold text-green-700">
+            MD : Abdul Alim
+            <hr className="mt-1 h-[2px] w-full bg-green-800" />
+          </Link>
+        </div>
+
+        {/* Desktop Menu */}
+        <div className="hidden lg:flex navbar-center">
+          <ul className="flex gap-[33px] font-bold text-2xl">
+            {navLinks.map((link) => (
+              <li key={link.to}>
+                <NavLink to={link.to} className={activeStyle}>
+                  {link.name}
+                </NavLink>
+              </li>
+            ))}
+          </ul>
+        </div>
+
+        {/* Mobile Menu */}
+        <div className="navbar-end lg:hidden">
+          <div className="dropdown dropdown-end">
+            <label tabIndex={0} className="btn btn-ghost">
               <svg
-                xmlns="http://www.w3.org/2000/svg"
-                className="h-5 w-5"
+                className="h-6 w-6"
                 fill="none"
-                viewBox="0 0 24 24"
                 stroke="currentColor"
+                strokeWidth={2}
+                viewBox="0 0 24 24"
               >
-                {" "}
                 <path
                   strokeLinecap="round"
                   strokeLinejoin="round"
-                  strokeWidth="2"
-                  d="M4 6h16M4 12h8m-8 6h16"
-                />{" "}
+                  d="M4 6h16M4 12h16M4 18h16"
+                />
               </svg>
-            </div>
+            </label>
             <ul
               tabIndex={0}
-              className="menu menu-sm dropdown-content bg-base-100 rounded-box z-1 mt-3 w-52 p-2 shadow"
+              className="menu menu-sm dropdown-content mt-3 w-48 rounded-box bg-base-100 p-2 shadow"
             >
-              <li>
-                <NavLink
-                  className={({ isActive, isPending, isTransitioning }) =>
-                    [
-                      isPending ? "pending" : "",
-                      isActive ? "active" : "text-heading",
-                      isTransitioning ? "transitioning" : "",
-                    ].join(" ")
-                  }
-                  to={"/desitnations"}
-                >
-                  Desitnations
-                </NavLink>
-              </li>
-              <li>
-                <NavLink
-                  className="font-medium text-[17px] text-heading"
-                  to={"/hotels"}
-                >
-                  Hotels
-                </NavLink>
-              </li>
-              <li>
-                <NavLink
-                  className={activeStyle}
-                  to={"/flights"}
-                >
-                  Flights
-                </NavLink>
-              </li>
-              <li>
-                <NavLink
-                  className={activeStyle}
-                  to={"/booking"}
-                >
-                  Bookings
-                </NavLink>
-              </li>
+              {navLinks.map((link) => (
+                <li key={link.to}>
+                  <NavLink to={link.to} className={activeStyle}>
+                    {link.name}
+                  </NavLink>
+                </li>
+              ))}
             </ul>
           </div>
-          <Link to="/" className="btn btn-ghost text-xl">
-            <img src="/Logo.png" alt="Logo" />
-          </Link>
         </div>
-        <div className="navbar-center hidden lg:flex">
-          <ul className="menu menu-horizontal px-1">
-            <li>
-              <NavLink
-                className={activeStyle}
-                to={"/desitnations"}
-              >
-                Desitnations
-              </NavLink>
-            </li>
-            <li>
-              <NavLink
-                className={activeStyle}
-                to={"/hotels"}
-              >
-                Hotels
-              </NavLink>
-            </li>
-            <li>
-              <NavLink
-                className={activeStyle}
-                to={"/flights"}
-              >
-                Flights
-              </NavLink>
-            </li>
-            <li>
-              <NavLink
-                className={activeStyle}
-                to={"/booking"}
-              >
-                Bookings
-              </NavLink>
-            </li>
-          </ul>
-        </div>
-        <div className="navbar-end space-x-2">
 
-          {isGithubLogin ?
+        {/* User Actions */}
+        <div className="navbar-end hidden lg:flex gap-4 items-center">
+          {isLogin ? (
             <>
-              <div className="dropdown dropdown-end">
-                <div tabIndex={0} className=" m-1">
-                  <div className="avatar ml-3">
-                    <div className="ring-primary ring-offset-base-100 w-8 rounded-full ring-2 ring-offset-2">
-                      <img src="https://img.daisyui.com/images/profile/demo/spiderperson@192.webp" />
-                    </div>
-                  </div>
-                </div>
-                <div tabIndex={0} className="dropdown-content menu bg-base-100 rounded-box z-1 w-40 p-2 shadow-sm">
-                  <Link to={"/profile"} className="flex items-center gap-2 cursor-pointer" >
-                    <button >
-                      <FaUser className="text-red-500" />
-                    </button>
-                    <span>Profile</span>
-                  </Link>
-                  <div className="flex items-center gap-2 cursor-pointer" onClick={logout}>
-                    <button >
-                      <AiOutlineLogout className="text-red-500" />
-                    </button>
-                    <span>Logout</span>
-                  </div>
+              <Link to="/auth/login" className="btn btn-sm btn-outline">
+                Login
+              </Link>
+              <Link to="/auth/signup" className="btn btn-sm btn-outline">
+                Sign Up
+              </Link>
+               
+            </>
+          ) : (
+            <div className="dropdown dropdown-end">
+              <div tabIndex={0} role="button" className="avatar cursor-pointer">
+                <div className="w-8 rounded-full ring ring-primary ring-offset-2">
+                  <img
+                    src={
+                      currentUser.photoURL ||
+                      "https://img.daisyui.com/images/profile/demo/spiderperson@192.webp"
+                    }
+                    alt="avatar"
+                  />
                 </div>
               </div>
-            </> :
-            <>
-              {isLogin && <>
-
-                <Link
-                  to={"/auth/login"}
-                  className="btn bg-transparent border-[1px] border-transparent hover:border hover:border-black"
-                >
-                  Login
-                </Link>
-                <Link
-                  to={"/auth/signup"}
-                  className="btn bg-transparent border-[1px] border-transparent hover:border hover:border-black"
-                >
-                  Sign up
-                </Link>
-                <select
-                  defaultValue="Server location"
-                  className="bg-transparent select select-neutral w-16 border-0"
-                >
-                  <option>EN</option>
-                  <option>BN</option>
-                </select>
-              </>
-              }
-
-              {
-                !isLogin && <div className="dropdown dropdown-end">
-                  <div tabIndex={0} className=" m-1">
-                    <div className="avatar ml-3">
-                      <div className="ring-primary ring-offset-base-100 w-8 rounded-full ring-2 ring-offset-2">
-                        {currentUser.photoURL ?
-                          <img src={currentUser.photoURL} alt="avatar" />
-                          :
-                          <img src="https://img.daisyui.com/images/profile/demo/spiderperson@192.webp" />
-                        }
-                        {/*  */}
-                      </div>
-                    </div>
-                  </div>
-                  <div tabIndex={0} className="dropdown-content menu bg-base-100 rounded-box z-1 w-40 p-2 shadow-sm">
-                    <Link to={"/profile"} className="flex items-center gap-2 cursor-pointer" >
-                      <button >
-                        <FaUser className="text-red-500" />
-                      </button>
-                      <span>Profile</span>
-                    </Link>
-                    <div className="flex items-center gap-2 cursor-pointer" onClick={logout}>
-                      <button >
-                        <AiOutlineLogout className="text-red-500" />
-                      </button>
-                      <span>Logout</span>
-                    </div>
-                  </div>
-                </div>
-              }
-            </>
-
-          }
-
-
-
-          {/* Avatar */}
-
+              <ul
+                tabIndex={0}
+                className="menu dropdown-content z-[1] mt-3 w-40 rounded-box bg-base-100 p-2 shadow"
+              >
+                <li>
+                  <Link to="/profile" className="flex items-center gap-2">
+                    <FaUser className="text-blue-500" />
+                    Profile
+                  </Link>
+                </li>
+                <li onClick={logout}>
+                  <span className="flex items-center gap-2 cursor-pointer">
+                    <AiOutlineLogout className="text-red-500" />
+                    Logout
+                  </span>
+                </li>
+              </ul>
+            </div>
+          )}
         </div>
       </div>
     </nav>
