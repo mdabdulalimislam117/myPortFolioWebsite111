@@ -4,24 +4,24 @@ import { FaExternalLinkAlt, FaCode } from "react-icons/fa";
 export const ProjectSection = () => {
   const projects = [
     {
-      title: "Figma Shope",
+      title: "Country App",
       description:
-        "A responsive e-commerce landing page built with HTML, CSS, and JavaScript. Features include navigation, product cards, and a basket section.",
-      live: "#",
+        "A responsive web app built with HTML, CSS, Tailwind CSS, JavaScript & React. Explore countries with live data, search & filter functionality, and a clean dark/light theme interface.",
+      live: "https://portfoliocountrya.netlify.app/",
       code: "#",
     },
     {
       title: "Portfolio Website",
       description:
-        "A personal portfolio built with React and Tailwind CSS showcasing skills, projects, and a contact form with smooth scroll animations.",
+        "A modern, responsive portfolio website built with HTML, CSS, Tailwind CSS & React. Showcases projects, skills, and contact information with a clean and interactive UI.",
       live: "#",
       code: "#",
     },
     {
       title: "Book App",
       description:
-        "A simple CRUD-based Book management app built using JavaScript, allowing users to add, edit, and delete books with local storage support.",
-      live: "#",
+        "A responsive web app built with HTML, CSS, Tailwind CSS, JavaScript & React. Users can browse, search, and manage books with an interactive UI and live state management.",
+      live: "https://portfoliotodoa.netlify.app/",
       code: "#",
     },
   ];
@@ -66,7 +66,7 @@ export const ProjectSection = () => {
                     rel="noopener noreferrer"
                     className="flex items-center gap-2 text-gray-300 hover:text-teal-400 hover:scale-105 transition"
                   >
-                    Code <FaCode className="text-sm" />
+             
                   </a>
                 </div>
               </div>

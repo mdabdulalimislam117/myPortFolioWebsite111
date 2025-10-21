@@ -13,13 +13,15 @@ const skills = [
 
 const SkillsSection = () => {
   return (
-    <section id="skills" className="py-24 px-6 md:px-16 bg-gradient-to-b from-gray-900 via-gray-800 to-gray-900 text-gray-200">
+    <section id="skills" className="py-24 px-6 md:px-16 bg-gradient-to-b from-gray-900 via-gray-800 to-gray-900 text-gray-200 relative">
       <div className="max-w-6xl mx-auto">
         {/* Section Header */}
-        <h2 className="text-5xl font-extrabold text-center text-teal-400 mb-16 relative inline-block">
-          My Skills
-          <hr></hr>
-        </h2>
+        <div className="flex justify-center mb-16 relative">
+          <h2 className="text-5xl font-extrabold text-teal-400 relative z-10 text-center">
+            My Skills
+          </h2>
+          <div className="absolute bottom-0 left-1/2 -translate-x-1/2 w-32 h-1 bg-teal-400 rounded-full mt-2"></div>
+        </div>
 
         {/* Skills Grid */}
         <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-8">

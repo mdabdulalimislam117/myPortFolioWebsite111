@@ -141,52 +141,52 @@ const About = () => {
           </div>
 
 
-{/* Education - Timeline Style */}
-<div className="bg-white/10 backdrop-blur-xl border border-white/20 p-6 rounded-2xl shadow-lg hover:shadow-cyan-400/30 transition-all duration-500">
-  <h3 className="text-2xl font-semibold text-teal-400 mb-8 border-b border-teal-600 pb-2">
-    Academic Qualification
-  </h3>
+          {/* Education - Timeline Style */}
+          <div className="bg-white/10 backdrop-blur-xl border border-white/20 p-6 rounded-2xl shadow-lg hover:shadow-cyan-400/30 transition-all duration-500">
+            <h3 className="text-2xl font-semibold text-teal-400 mb-8 border-b border-teal-600 pb-2">
+              Academic Qualification
+            </h3>
 
-  <div className="relative border-l-2 border-teal-500 pl-8 space-y-10">
+            <div className="relative border-l-2 border-teal-500 pl-8 space-y-10">
 
-    {/* Diploma in C.S.E */}
-    <div className="relative">
-      {/* Timeline Dot */}
-      <span className="absolute -left-[13px] top-2 w-4 h-4 rounded-full bg-teal-400 border-4 border-gray-900 shadow-[0_0_15px_rgba(45,212,191,0.7)]"></span>
+              {/* Diploma in C.S.E */}
+              <div className="relative">
+                {/* Timeline Dot */}
+                <span className="absolute -left-[13px] top-2 w-4 h-4 rounded-full bg-teal-400 border-4 border-gray-900 shadow-[0_0_15px_rgba(45,212,191,0.7)]"></span>
 
-      <div className="bg-gray-800 p-6 rounded-xl shadow-lg border border-teal-500 hover:shadow-teal-400/40 transition-all duration-300">
-        <h4 className="font-semibold text-white text-lg flex items-center gap-2 mb-2">
-          🎓 <span className="text-teal-400 underline underline-offset-2 decoration-teal-500">Diploma in C.S.E</span>
-        </h4>
-        <ul className="text-sm text-gray-300 ml-5 list-disc space-y-1">
-          <li><span className="text-teal-400 font-semibold">Year of Passing:</span> 2021</li>
-          <li><span className="text-teal-400 font-semibold">Institute:</span> Sherpur Polytechnic Institute</li>
-          <li><span className="text-teal-400 font-semibold">Result:</span> GPA 3.17 (out of 4)</li>
-          <li><span className="text-teal-400 font-semibold">Board:</span> BTEB</li>
-        </ul>
-      </div>
-    </div>
+                <div className="bg-gray-800 p-6 rounded-xl shadow-lg border border-teal-500 hover:shadow-teal-400/40 transition-all duration-300">
+                  <h4 className="font-semibold text-white text-lg flex items-center gap-2 mb-2">
+                    🎓 <span className="text-teal-400 underline underline-offset-2 decoration-teal-500">Diploma in C.S.E</span>
+                  </h4>
+                  <ul className="text-sm text-gray-300 ml-5 list-disc space-y-1">
+                    <li><span className="text-teal-400 font-semibold">Year of Passing:</span> 2021</li>
+                    <li><span className="text-teal-400 font-semibold">Institute:</span> Sherpur Polytechnic Institute</li>
+                    <li><span className="text-teal-400 font-semibold">Result:</span> GPA 3.17 (out of 4)</li>
+                    <li><span className="text-teal-400 font-semibold">Board:</span> BTEB</li>
+                  </ul>
+                </div>
+              </div>
 
-    {/* SSC (Technical) */}
-    <div className="relative">
-      {/* Timeline Dot */}
-      <span className="absolute -left-[13px] top-2 w-4 h-4 rounded-full bg-teal-400 border-4 border-gray-900 shadow-[0_0_15px_rgba(45,212,191,0.7)]"></span>
+              {/* SSC (Technical) */}
+              <div className="relative">
+                {/* Timeline Dot */}
+                <span className="absolute -left-[13px] top-2 w-4 h-4 rounded-full bg-teal-400 border-4 border-gray-900 shadow-[0_0_15px_rgba(45,212,191,0.7)]"></span>
 
-      <div className="bg-gray-800 p-6 rounded-xl shadow-lg border border-teal-500 hover:shadow-teal-400/40 transition-all duration-300">
-        <h4 className="font-semibold text-white text-lg flex items-center gap-2 mb-2">
-          🎓 <span className="text-teal-400 underline underline-offset-2 decoration-teal-500">SSC (Technical)</span>
-        </h4>
-        <ul className="text-sm text-gray-300 ml-5 list-disc space-y-1">
-          <li><span className="text-teal-400 font-semibold">Year of Passing:</span> 2016</li>
-          <li><span className="text-teal-400 font-semibold">Institute:</span> Dhukuria Dakhil Madrasha</li>
-          <li><span className="text-teal-400 font-semibold">Result:</span> GPA 4.17 (out of 5)</li>
-          <li><span className="text-teal-400 font-semibold">Board:</span> BTEB</li>
-        </ul>
-      </div>
-    </div>
+                <div className="bg-gray-800 p-6 rounded-xl shadow-lg border border-teal-500 hover:shadow-teal-400/40 transition-all duration-300">
+                  <h4 className="font-semibold text-white text-lg flex items-center gap-2 mb-2">
+                    🎓 <span className="text-teal-400 underline underline-offset-2 decoration-teal-500">SSC (Technical)</span>
+                  </h4>
+                  <ul className="text-sm text-gray-300 ml-5 list-disc space-y-1">
+                    <li><span className="text-teal-400 font-semibold">Year of Passing:</span> 2016</li>
+                    <li><span className="text-teal-400 font-semibold">Institute:</span> Dhukuria Dakhil Madrasha</li>
+                    <li><span className="text-teal-400 font-semibold">Result:</span> GPA 4.17 (out of 5)</li>
+                    <li><span className="text-teal-400 font-semibold">Board:</span> BTEB</li>
+                  </ul>
+                </div>
+              </div>
 
-  </div>
-</div>
+            </div>
+          </div>
 
           {/* Skills */}
           <div className="bg-white/10 backdrop-blur-xl border border-white/20 p-6 rounded-2xl shadow-lg hover:shadow-teal-400/30 transition-all duration-500">
@@ -202,68 +202,59 @@ const About = () => {
           </div>
 
           {/* Experience & Education */}
-<div className="bg-white/10 backdrop-blur-xl border border-white/20 p-8 rounded-2xl shadow-lg hover:shadow-teal-400/30 transition-all duration-500">
-  <h3 className="text-2xl font-semibold text-teal-400 mb-8 border-b border-teal-600 pb-2">
-    Experience & Education
-  </h3>
+          <div className="bg-white/10 backdrop-blur-xl border border-white/20 p-8 rounded-2xl shadow-lg hover:shadow-teal-400/30 transition-all duration-500">
+            <h3 className="text-2xl font-semibold text-teal-400 mb-8 border-b border-teal-600 pb-2">
+              Experience & Education
+            </h3>
 
-  <div className="relative border-l-2 border-teal-500 pl-8 space-y-10">
+            <div className="relative border-l-2 border-teal-500 pl-8 space-y-10">
 
-    {/* Diploma in Computer Science */}
-    <div className="relative group">
-      {/* glowing timeline dot */}
-      <span className="absolute -left-[13px] top-2 w-4 h-4 rounded-full bg-teal-400 border-4 border-gray-900 shadow-[0_0_20px_rgba(45,212,191,0.8)] group-hover:scale-125 transition-transform duration-300"></span>
+              {/* Diploma in Computer Science */}
+              <div className="relative group">
+                {/* glowing timeline dot */}
+                <span className="absolute -left-[13px] top-2 w-4 h-4 rounded-full bg-teal-400 border-4 border-gray-900 shadow-[0_0_20px_rgba(45,212,191,0.8)] group-hover:scale-125 transition-transform duration-300"></span>
 
-      <div className="bg-gray-800 p-6 rounded-xl border border-teal-500 hover:shadow-[0_0_25px_rgba(45,212,191,0.5)] transition-all duration-500">
-        <div className="flex items-center gap-3 mb-2">
-          <FaGraduationCap className="text-teal-400 text-2xl group-hover:rotate-6 transition-transform duration-300" />
-          <h4 className="font-semibold text-white text-lg">
-            Diploma in Computer Science
-          </h4>
-        </div>
-        <p className="text-sm text-gray-400 italic">Sherpur Polytechnic Institute</p>
-        <p className="text-sm text-gray-300 mt-1">
-          Focused on <span className="text-teal-400 font-medium">programming fundamentals</span> and modern
-          front-end development techniques with a strong foundation in
-          responsive UI design.
-        </p>
-      </div>
-    </div>
+                <div className="bg-gray-800 p-6 rounded-xl border border-teal-500 hover:shadow-[0_0_25px_rgba(45,212,191,0.5)] transition-all duration-500">
+                  <div className="flex items-center gap-3 mb-2">
+                    <FaGraduationCap className="text-teal-400 text-2xl group-hover:rotate-6 transition-transform duration-300" />
+                    <h4 className="font-semibold text-white text-lg">
+                      Diploma in Computer Science
+                    </h4>
+                  </div>
+                  <p className="text-sm text-gray-400 italic">Sherpur Polytechnic Institute</p>
+                  <p className="text-sm text-gray-300 mt-1">
+                    Focused on <span className="text-teal-400 font-medium">programming fundamentals</span> and modern
+                    front-end development techniques with a strong foundation in
+                    responsive UI design.
+                  </p>
+                </div>
+              </div>
 
-    {/* Frontend Developer Intern */}
-    <div className="relative group">
-      {/* glowing timeline dot */}
-      <span className="absolute -left-[13px] top-2 w-4 h-4 rounded-full bg-teal-400 border-4 border-gray-900 shadow-[0_0_20px_rgba(45,212,191,0.8)] group-hover:scale-125 transition-transform duration-300"></span>
+              {/* Frontend Developer Intern */}
+              <div className="relative group">
+                {/* glowing timeline dot */}
+                <span className="absolute -left-[13px] top-2 w-4 h-4 rounded-full bg-teal-400 border-4 border-gray-900 shadow-[0_0_20px_rgba(45,212,191,0.8)] group-hover:scale-125 transition-transform duration-300"></span>
 
-      <div className="bg-gray-800 p-6 rounded-xl border border-teal-500 hover:shadow-[0_0_25px_rgba(45,212,191,0.5)] transition-all duration-500">
-        <div className="flex items-center gap-3 mb-2">
-          <FaBriefcase className="text-teal-400 text-2xl group-hover:rotate-6 transition-transform duration-300" />
-          <h4 className="font-semibold text-white text-lg">
-            Frontend Developer Intern
-          </h4>
-        </div>
-        <p className="text-sm text-gray-400 italic">Creative IT Institute</p>
-        <p className="text-sm text-gray-300 mt-1">
-          Built and maintained <span className="text-teal-400 font-medium">responsive React projects</span> using Tailwind CSS,
-          JavaScript, and UI/UX best practices for a seamless user experience.
-        </p>
-      </div>
-    </div>
+                <div className="bg-gray-800 p-6 rounded-xl border border-teal-500 hover:shadow-[0_0_25px_rgba(45,212,191,0.5)] transition-all duration-500">
+                  <div className="flex items-center gap-3 mb-2">
+                    <FaBriefcase className="text-teal-400 text-2xl group-hover:rotate-6 transition-transform duration-300" />
+                    <h4 className="font-semibold text-white text-lg">
+                      Frontend Developer Intern
+                    </h4>
+                  </div>
+                  <p className="text-sm text-gray-400 italic">Creative IT Institute</p>
+                  <p className="text-sm text-gray-300 mt-1">
+                    Built and maintained <span className="text-teal-400 font-medium">responsive React projects</span> using Tailwind CSS,
+                    JavaScript, and UI/UX best practices for a seamless user experience.
+                  </p>
+                </div>
+              </div>
 
-  </div>
-</div>
-
-
-          {/* Download CV Button */}
-          <div className="text-center md:text-left">
-            <a
-              href="/cv.pdf"
-              download
-              className="inline-block mt-6 px-8 py-3 bg-teal-500 text-white font-semibold rounded-full shadow-md hover:bg-teal-400 hover:scale-105 transition-all duration-300"
-            >
-              📄 Download CV
-            </a>
+            </div>
           </div>
+
+
+
         </div>
       </div>
     </section>

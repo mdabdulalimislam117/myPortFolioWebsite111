@@ -5,13 +5,8 @@ import { FaUser } from "react-icons/fa";
 import { useAuth } from "../hooks/useAuth";
 
 const Navbar = () => {
-  const { currentUser, logout, getUserInfo } = useAuth();
+  const { currentUser, logout } = useAuth();
   const navbarRef = useRef(null);
-
-  const activeStyle = ({ isActive }) =>
-    isActive
-      ? "font-semibold text-red-500"
-      : "font-medium text-white hover:text-red-500";
 
   const isLogin = !currentUser?.emailVerified;
   const isThirdPartyLogin =
@@ -43,34 +38,37 @@ const Navbar = () => {
 
   return (
     <nav ref={navbarRef} className="fixed top-0 z-50 w-full bg-black shadow-sm">
-      <div className="navbar container mx-auto px-4 py-[27px]">
+      <div className="container mx-auto px-4 py-6 flex items-center justify-between">
         {/* Logo */}
-        <div className="navbar-start">
-          <Link to="/" className="text-2xl font-bold text-green-700">
-            MD : Abdul Alim
-            <hr className="mt-1 h-[2px] w-full bg-green-800" />
-          </Link>
-        </div>
+        <Link to="/" className="text-2xl font-bold text-green-700 relative hover:text-fuchsia-600 ">
+           MD : Abdul Alim 
+          <hr className="mt-1 h-[2px] w-full bg-green-800 p-[2px]  hover:text-fuchsia-600" />
+        </Link>
 
         {/* Desktop Menu */}
-        <div className="hidden lg:flex navbar-center">
-          <ul className="flex gap-[33px] font-bold text-2xl">
-            {navLinks.map((link) => (
-              <li key={link.to}>
-                <NavLink to={link.to} className={activeStyle}>
-                  {link.name}
-                </NavLink>
-              </li>
-            ))}
-          </ul>
-        </div>
+        <ul className="hidden lg:flex gap-10 font-semibold text-lg">
+          {navLinks.map((link) => (
+            <li key={link.to}>
+              <NavLink
+                to={link.to}
+                className={({ isActive }) =>
+                  `relative px-1 py-1 ${
+                    isActive ? "text-red-500" : "text-white hover:text-red-500"
+                  } before:absolute before:-bottom-1 before:left-0 before:w-0 before:h-[2px] before:bg-red-500 before:transition-all before:duration-300 hover:before:w-full`
+                }
+              >
+                {link.name}
+              </NavLink>
+            </li>
+          ))}
+        </ul>
 
         {/* Mobile Menu */}
-        <div className="navbar-end lg:hidden">
+        <div className="lg:hidden">
           <div className="dropdown dropdown-end">
             <label tabIndex={0} className="btn btn-ghost">
               <svg
-                className="h-6 w-6"
+                className="h-6 w-6 text-white"
                 fill="none"
                 stroke="currentColor"
                 strokeWidth={2}
@@ -85,11 +83,18 @@ const Navbar = () => {
             </label>
             <ul
               tabIndex={0}
-              className="menu menu-sm dropdown-content mt-3 w-48 rounded-box bg-base-100 p-2 shadow"
+              className="menu menu-sm dropdown-content mt-3 w-48 rounded-box bg-black p-2 shadow-lg"
             >
               {navLinks.map((link) => (
                 <li key={link.to}>
-                  <NavLink to={link.to} className={activeStyle}>
+                  <NavLink
+                    to={link.to}
+                    className={({ isActive }) =>
+                      `relative px-2 py-1 block ${
+                        isActive ? "text-red-500" : "text-white hover:text-red-500"
+                      } before:absolute before:-bottom-1 before:left-0 before:w-0 before:h-[2px] before:bg-red-500 before:transition-all before:duration-300 hover:before:w-full`
+                    }
+                  >
                     {link.name}
                   </NavLink>
                 </li>
@@ -99,16 +104,21 @@ const Navbar = () => {
         </div>
 
         {/* User Actions */}
-        <div className="navbar-end hidden lg:flex gap-4 items-center">
+        <div className="hidden lg:flex items-center gap-4">
           {isLogin ? (
             <>
-              <Link to="/auth/login" className="btn btn-sm btn-outline">
+              <Link
+                to="/auth/login"
+                className="btn btn-sm btn-outline hover:bg-fuchsia-800 text-white"
+              >
                 Login
               </Link>
-              <Link to="/auth/signup" className="btn btn-sm btn-outline">
+              <Link
+                to="/auth/signup"
+                className="btn btn-sm btn-outline hover:bg-fuchsia-800 text-white"
+              >
                 Sign Up
               </Link>
-               
             </>
           ) : (
             <div className="dropdown dropdown-end">
@@ -117,24 +127,24 @@ const Navbar = () => {
                   <img
                     src={
                       currentUser.photoURL ||
-                      "https://img.daisyui.com/images/profile/demo/spiderperson@192.webp"
+                      "https://ibb.co.com/Fq0Tmddx"
                     }
-                    alt="avatar"
+                    alt="picture"
                   />
                 </div>
               </div>
               <ul
                 tabIndex={0}
-                className="menu dropdown-content z-[1] mt-3 w-40 rounded-box bg-base-100 p-2 shadow"
+                className="menu dropdown-content z-[1] mt-3 w-40 rounded-box bg-black p-2 shadow-lg"
               >
                 <li>
-                  <Link to="/profile" className="flex items-center gap-2">
+                  <Link to="/profile" className="flex items-center gap-2 text-white">
                     <FaUser className="text-blue-500" />
                     Profile
                   </Link>
                 </li>
                 <li onClick={logout}>
-                  <span className="flex items-center gap-2 cursor-pointer">
+                  <span className="flex items-center gap-2 cursor-pointer text-white">
                     <AiOutlineLogout className="text-red-500" />
                     Logout
                   </span>
