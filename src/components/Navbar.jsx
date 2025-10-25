@@ -1,4 +1,4 @@
-import { useEffect, useRef } from "react";
+ import { useEffect, useRef } from "react";
 import { Link, NavLink } from "react-router-dom";
 import { AiOutlineLogout } from "react-icons/ai";
 import { FaUser } from "react-icons/fa";
@@ -8,11 +8,13 @@ const Navbar = () => {
   const { currentUser, logout } = useAuth();
   const navbarRef = useRef(null);
 
-  const isLogin = !currentUser?.emailVerified;
-  const isThirdPartyLogin =
-    currentUser?.providerData[0]?.providerId === "github.com" ||
-    currentUser?.providerData[0]?.providerId === "facebook.com" ||
-    currentUser?.isAnonymous;
+  // ✅ Determine if user is logged in
+  const isLoggedIn =
+    currentUser &&
+    (currentUser.emailVerified ||
+      currentUser?.providerData?.[0]?.providerId === "github.com" ||
+      currentUser?.providerData?.[0]?.providerId === "facebook.com" ||
+      currentUser?.isAnonymous);
 
   useEffect(() => {
     const handleScroll = () => {
@@ -36,6 +38,37 @@ const Navbar = () => {
     { name: "Contact", to: "/contact" },
   ];
 
+  // ✅ Reusable User Menu
+  const UserMenu = () => (
+    <div className="dropdown dropdown-end">
+      <div tabIndex={0} role="button" className="avatar cursor-pointer">
+        <div className="w-8 rounded-full ring ring-primary ring-offset-2">
+          <img
+            src={currentUser.photoURL || "/default-avatar.png"}
+            alt="avatar"
+          />
+        </div>
+      </div>
+      <ul
+        tabIndex={0}
+        className="menu dropdown-content z-[1] mt-3 w-40 rounded-box bg-black p-2 shadow-lg"
+      >
+        <li>
+          <Link to="/profile" className="flex items-center gap-2 text-white">
+            <FaUser className="text-blue-500" />
+            Profile
+          </Link>
+        </li>
+        <li onClick={logout}>
+          <span className="flex items-center gap-2 cursor-pointer text-white">
+            <AiOutlineLogout className="text-red-500" />
+            Logout
+          </span>
+        </li>
+      </ul>
+    </div>
+  );
+
   return (
     <nav ref={navbarRef} className="fixed top-0 z-50 w-full bg-black shadow-sm">
       <div className="container mx-auto px-4 py-6 flex items-center justify-between">
@@ -56,7 +89,9 @@ const Navbar = () => {
                 to={link.to}
                 className={({ isActive }) =>
                   `relative px-1 py-1 ${
-                    isActive ? "text-red-500" : "text-white hover:text-red-500"
+                    isActive
+                      ? "text-red-500"
+                      : "text-white hover:text-red-500"
                   } before:absolute before:-bottom-1 before:left-0 before:w-0 before:h-[2px] before:bg-red-500 before:transition-all before:duration-300 hover:before:w-full`
                 }
               >
@@ -68,7 +103,9 @@ const Navbar = () => {
 
         {/* Desktop User Actions */}
         <div className="hidden lg:flex items-center gap-4">
-          {isLogin ? (
+          {isLoggedIn ? (
+            <UserMenu />
+          ) : (
             <>
               <Link
                 to="/auth/login"
@@ -83,37 +120,6 @@ const Navbar = () => {
                 Sign Up
               </Link>
             </>
-          ) : (
-            <div className="dropdown dropdown-end">
-              <div tabIndex={0} role="button" className="avatar cursor-pointer">
-                <div className="w-8 rounded-full ring ring-primary ring-offset-2">
-                  <img
-                    src={currentUser.photoURL || "https://ibb.co.com/Fq0Tmddx"}
-                    alt="picture"
-                  />
-                </div>
-              </div>
-              <ul
-                tabIndex={0}
-                className="menu dropdown-content z-[1] mt-3 w-40 rounded-box bg-black p-2 shadow-lg"
-              >
-                <li>
-                  <Link
-                    to="/profile"
-                    className="flex items-center gap-2 text-white"
-                  >
-                    <FaUser className="text-blue-500" />
-                    Profile
-                  </Link>
-                </li>
-                <li onClick={logout}>
-                  <span className="flex items-center gap-2 cursor-pointer text-white">
-                    <AiOutlineLogout className="text-red-500" />
-                    Logout
-                  </span>
-                </li>
-              </ul>
-            </div>
           )}
         </div>
 
@@ -156,8 +162,10 @@ const Navbar = () => {
                 </li>
               ))}
 
-              {/* Mobile Login / Signup or User */}
-              {isLogin ? (
+              {/* Mobile User Actions */}
+              {isLoggedIn ? (
+                <UserMenu />
+              ) : (
                 <>
                   <li>
                     <Link
@@ -176,37 +184,6 @@ const Navbar = () => {
                     </Link>
                   </li>
                 </>
-              ) : (
-                <li className="dropdown dropdown-end">
-                  <div tabIndex={0} role="button" className="avatar cursor-pointer">
-                    <div className="w-8 rounded-full ring ring-primary ring-offset-2">
-                      <img
-                        src={currentUser.photoURL || "https://ibb.co.com/Fq0Tmddx"}
-                        alt="picture"
-                      />
-                    </div>
-                  </div>
-                  <ul
-                    tabIndex={0}
-                    className="menu dropdown-content z-[1] mt-3 w-40 rounded-box bg-black p-2 shadow-lg"
-                  >
-                    <li>
-                      <Link
-                        to="/profile"
-                        className="flex items-center gap-2 text-white"
-                      >
-                        <FaUser className="text-blue-500" />
-                        Profile
-                      </Link>
-                    </li>
-                    <li onClick={logout}>
-                      <span className="flex items-center gap-2 cursor-pointer text-white">
-                        <AiOutlineLogout className="text-red-500" />
-                        Logout
-                      </span>
-                    </li>
-                  </ul>
-                </li>
               )}
             </ul>
           </div>
